@@ -1,10 +1,68 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Heads Up Downtown</title>
-<meta http-equiv="refresh" content="0; url=wireframe/">
-<script>location.replace("wireframe/" + location.hash);</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Heads Up Downtown (wireframe)</title>
+  <meta name="description" content="Wireframe for the Heads Up Downtown walking trails site: the Downtown Paseo and the Film Trail.">
+
+  <!-- Map library (free, open source). Loaded from a public CDN. -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <link rel="stylesheet" href="styles.css">
 </head>
-<body><a href="wireframe/">Heads Up Downtown</a></body>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- The phone frame only appears when "Preview as phone" is switched on in the Adjust panel -->
+  <div id="frame">
+    <header class="site-header">
+      <a class="brand" href="#/"><img src="logos/logo-hud-tile.svg" alt="" width="36" height="36"><span data-t="siteName">Heads Up Downtown</span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#/map" data-t="navMap">Map</a>
+        <a href="#/about" data-t="navAbout">About</a>
+        <a href="#/passport" class="nav-passport" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v6l4 3H6l4-3z"/><path d="M4 15h16v3H4zM7 21h10"/></svg><span data-t="navPassport">Passport</span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Each "page" is drawn into here by app.js -->
+    <main id="main" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <span>DTLA Alliance · Heads Up Downtown</span>
+      <a href="#/privacy" data-t="privacy">Privacy</a>
+      <span class="map-credit" id="mapCredit"></span>
+    </footer>
+  </div>
+
+  <!-- PHONE VIEW toggle: shows the site inside a phone-sized frame (desktop only) -->
+  <button id="phoneBtn" class="phone-btn" type="button" aria-pressed="false">Phone view</button>
+
+  <!-- ADJUST PANEL: the sliders. Built by app.js from the list in app.js → KNOBS -->
+  <button id="adjustBtn" class="adjust-btn" type="button" aria-expanded="false" aria-controls="adjust">Adjust</button>
+  <aside id="adjust" class="adjust" hidden aria-label="Adjust the design">
+    <div class="adjust-head">
+      <strong>Adjust the design</strong>
+      <button type="button" id="adjustClose" aria-label="Close">×</button>
+    </div>
+    <p class="adjust-intro">Move a slider and the page changes right away. Nothing is saved for anyone else until you click <b>Copy settings</b> and paste it into <code>config.js</code>.</p>
+    <div id="knobs"></div>
+    <div class="adjust-actions">
+      <button type="button" id="copySettings">Copy settings</button>
+      <button type="button" id="resetSettings" class="ghost">Reset</button>
+    </div>
+    <textarea id="settingsOut" readonly hidden aria-label="Settings to paste into config.js"></textarea>
+  </aside>
+
+  <!-- Data and settings (plain files you can open and edit) -->
+  <script src="config.js"></script>
+  <script src="text.js"></script>
+  <script src="data/hud-data.js"></script>
+  <script src="app.js"></script>
+</body>
 </html>
