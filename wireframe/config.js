@@ -47,8 +47,8 @@ window.HUD_CONFIG = {
     split: 58,            // desktop: % of width given to the map
     showPlaces: true,     // show all 110 inventory places on the home map
     wireframe: false,     // grey "sketch" look instead of colours
-    notes: true,          // show the yellow explanation notes
-    passport: false       // DIGITAL PASSPORT mock-up on the Paseo stops (true = on). For a demo you can also
+    notes: false,         // show the yellow explanation notes
+    passport: true        // DIGITAL PASSPORT mock-up on the Paseo stops (true = on). For a demo you can also
                           // add ?passport (on) or ?passport=0 (off) to the address; see START HERE.md
   },
 
